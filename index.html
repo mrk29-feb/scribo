@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SCRIBO · Words, Well Written</title>
+<meta name="description" content="SCRIBO: proofreading berbasis aturan untuk naskah jurnal berbahasa Inggris.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231E3A6E'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='20' font-weight='700' text-anchor='middle' fill='%23fff'%3ES%3C/text%3E%3Cpath d='M12 8l4-4 4 4' fill='none' stroke='%23E0A100' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="dist/fonts.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="./" aria-label="SCRIBO, halaman awal">
+      <span class="wordmark" aria-hidden="true"><span>S</span><span>C</span><span>R</span><span>I</span><span>B</span><span>O</span></span>
+      <span class="tagline">Words, Well Written</span>
+    </a>
+    <ol class="steps" id="steps" aria-label="Tahap">
+      <li data-step="upload" class="on">1 Unggah</li>
+      <li data-step="review">2 Tinjau</li>
+      <li data-step="final">3 Uji integritas</li>
+      <li data-step="final2">4 Unduh</li>
+    </ol>
+    <span class="file-chip" id="fileChip"></span>
+  </div>
+</header>
+
+<main>
+  <!-- STEP 1 -->
+  <section id="stepUpload">
+    <div class="hero">
+      <h1 class="wordmark" aria-label="SCRIBO"><span>S</span><span>C</span><span>R</span><span>I</span><span>B</span><span>O</span></h1>
+      <p class="tagline" style="margin:0">Words, Well Written</p>
+      <p>Proofreading berbasis aturan untuk naskah jurnal berbahasa Inggris. Unggah draf .docx, lalu unduh versi tracked changes, versi bersih, dan laporannya.</p>
+    </div>
+    <div class="alert" id="alert" hidden></div>
+    <div class="upload-wrap">
+      <label class="drop" id="drop">
+        <svg aria-hidden="true" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#1E3A6E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 18v-6M9.5 14.5L12 12l2.5 2.5"/></svg>
+        <b>Seret naskah .docx ke sini</b>
+        <small>atau <u>pilih berkas</u> dari komputer</small>
+        <input type="file" id="file" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" aria-label="Pilih naskah .docx">
+      </label>
+      <fieldset class="modes">
+        <legend>Pilih cara kerja</legend>
+        <label class="mode"><input type="radio" name="mode" value="fast"><span><b>Cepat</b>Perbaikan pasti langsung diterapkan; semua saran dan penanda menjadi komentar Word. Unggah, lalu unduh.</span></label>
+        <label class="mode"><input type="radio" name="mode" value="review" checked><span><b>Tinjau</b>Periksa setiap saran satu per satu sebelum dokumen dibuat. Disarankan sebagai langkah terakhir sebelum submit.</span></label>
+      </fieldset>
+      <div class="opts-row">
+        <label><input type="checkbox" id="optMeta" checked> Hapus properti dokumen</label>
+        <label><input type="checkbox" id="optOverlap"> Bandingkan dengan naskah lama</label>
+        <label>Ejaan <select id="spelling"><option value="auto">Otomatis</option><option value="us">Amerika</option><option value="uk">British</option><option value="oxford">Oxford</option></select></label>
+      </div>
+      <div class="overlap-box" id="overlapBox" hidden>
+        <label>Naskah lama (.docx / .txt) <input type="file" id="sources" accept=".docx,.txt" multiple></label>
+        <label>Ambang <select id="ovThreshold"><option value="40">40%</option><option value="50" selected>50%</option><option value="60">60%</option><option value="70">70%</option></select></label>
+        <ul id="srcList"></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 2 -->
+  <section id="stepReview" hidden>
+    <div class="status" id="status"></div>
+    <div class="work">
+      <article class="paper" id="paper" aria-label="Pratinjau naskah"><div class="paper-in" id="paperIn"></div></article>
+      <aside class="side" aria-label="Panel temuan">
+        <div class="chips" id="chips"></div>
+        <label class="toggle"><input type="checkbox" id="onlyOpen"> Sembunyikan yang sudah diputuskan</label>
+        <section class="card" id="card" aria-live="polite"></section>
+        <section class="upnext" id="upnext"></section>
+        <button class="btn dark" id="toFinal">Lanjut ke uji integritas</button>
+      </aside>
+    </div>
+  </section>
+
+  <!-- STEP 3 + 4 -->
+  <section id="stepFinal" hidden>
+    <div class="status" id="status2"></div>
+    <div class="final">
+      <div class="panel">
+        <h2>Uji integritas</h2>
+        <p class="muted">Memastikan angka, sitasi, istilah teknis, tabel, persamaan, dan daftar pustaka tidak berubah setelah perbaikan.</p>
+        <div class="checks">
+          <label><input type="checkbox" id="cFlags" checked> Penanda dijadikan komentar Word</label>
+          <label><input type="checkbox" id="cSugg" checked> Saran yang tidak diterapkan dijadikan komentar</label>
+          <label><input type="checkbox" id="cLong"> Komentar untuk kalimat lebih dari 45 kata</label>
+          <label><input type="checkbox" id="cExif" checked> Hapus metadata gambar JPEG</label>
+        </div>
+        <div class="actions" style="margin-bottom:16px">
+          <button class="btn pri" id="buildBtn">Jalankan dan buat dokumen</button>
+          <button class="btn" id="backReview">Kembali meninjau</button>
+        </div>
+        <div id="integrity"></div>
+      </div>
+      <div class="panel">
+        <h2>Unduh</h2>
+        <div id="summaryNums"></div>
+        <div class="dls" id="downloads"><p class="muted">Berkas siap setelah uji integritas dijalankan.</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="busy" id="busy" hidden><div><span class="spin" aria-hidden="true"></span><span id="busyText">Memproses...</span></div></div>
+
+<footer class="foot">
+  <div class="stripe" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="foot-in">
+    <div class="brand">
+      <span class="wordmark on-dark" aria-hidden="true"><span>S</span><span>C</span><span>R</span><span>I</span><span>B</span><span>O</span></span>
+      <span class="tagline">Words, Well Written</span>
+    </div>
+    <p class="what">Rule-based proofreading for English-language journal manuscripts: mechanics, grammar patterns, consistency, and the author's own house rules.</p>
+    <ul class="flow" aria-label="Alur"><li>Unggah</li><li>Tinjau</li><li>Uji integritas</li><li>Unduh</li></ul>
+    <div class="copy"><b>© <span id="year">2026</span> mrk29</b><span>SCRIBO v1.0</span></div>
+  </div>
+</footer>
+<script src="dist/app.js"></script>
+</body>
+</html>

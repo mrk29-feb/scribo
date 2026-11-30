@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>SCRIBO · Kelola aturan</title>
+<link rel="stylesheet" href="dist/fonts.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="./" aria-label="SCRIBO, halaman utama">
+      <span class="wordmark" aria-hidden="true"><span>S</span><span>C</span><span>R</span><span>I</span><span>B</span><span>O</span></span>
+      <span class="tagline">Words, Well Written</span>
+    </a>
+    <span class="file-chip" style="margin-left:auto">Kelola aturan</span>
+  </div>
+</header>
+
+<main class="kel">
+  <div class="intro">
+    <h1>Kelola aturan</h1>
+    <p>Buat paket aturan baru tanpa mengubah kode. Hasilnya satu berkas <code class="path">.json</code>; unggah ke folder <code class="path">packs/</code> di repo GitHub, dan SCRIBO memuatnya otomatis pada build berikutnya.</p>
+  </div>
+
+  <section class="panel">
+    <h2>Paket yang sedang aktif</h2>
+    <div id="active"></div>
+  </section>
+
+  <section class="panel">
+    <h2>1. Belajar dari koreksi editor</h2>
+    <p class="muted">Pilih salah satu sumber. SCRIBO membandingkan versi Anda dengan versi editor, lalu mengusulkan aturan dari perubahan kecil yang berulang. Perubahan angka dan penulisan ulang kalimat tidak dijadikan aturan.</p>
+    <div class="tabs" role="tablist">
+      <button class="chip on" data-src="tracked" role="tab">.docx dengan tracked changes editor</button>
+      <button class="chip" data-src="two" role="tab">Dua versi: draf saya dan versi final</button>
+    </div>
+    <div style="margin-top:14px" id="srcTracked">
+      <label class="opts-row">Berkas dari editor <input type="file" id="fTracked" accept=".docx"></label>
+    </div>
+    <div style="margin-top:14px" id="srcTwo" hidden>
+      <div class="opts-row">
+        <label>Draf saya <input type="file" id="fBefore" accept=".docx,.txt"></label>
+        <label>Versi final / hasil editor <input type="file" id="fAfter" accept=".docx,.txt"></label>
+        <button class="btn small" id="runTwo">Bandingkan</button>
+      </div>
+    </div>
+    <p class="muted" id="learnInfo" style="margin-top:12px"></p>
+    <div id="learnOut"></div>
+  </section>
+
+  <section class="panel">
+    <h2>2. Panen istilah dari dokumen</h2>
+    <p class="muted">Unggah naskah atau artikel yang sudah benar. SCRIBO mencari kata di luar kamus dan kata majemuk bertanda hubung yang belum dikenal, untuk dijadikan daftar putih dan aturan kata majemuk.</p>
+    <label class="opts-row">Dokumen (.docx / .txt) <input type="file" id="fHarvest" accept=".docx,.txt" multiple></label>
+    <div id="harvestOut" style="margin-top:12px"></div>
+  </section>
+
+  <section class="panel">
+    <h2>3. Kamus pribadi di browser ini</h2>
+    <p class="muted">Kata yang Anda tambahkan lewat tombol "Tambah ke kamus" di dashboard. Jadikan paket agar berlaku di semua perangkat.</p>
+    <div class="actions"><span id="dictInfo" class="muted" style="margin:0;align-self:center"></span><button class="btn small" id="dictToPack">Masukkan ke paket</button><button class="btn small" id="dictExport">Ekspor .json</button><label class="btn small">Impor .json <input type="file" id="dictImport" accept=".json" class="sr"></label></div>
+  </section>
+
+  <section class="panel">
+    <h2>4. Simpan paket</h2>
+    <div class="packrow">
+      <label>Nama paket <input type="text" id="packName" placeholder="misalnya koreksi-editor-emerald-2026"></label>
+      <label style="flex:1">Keterangan <input type="text" id="packDesc" placeholder="opsional" style="width:100%"></label>
+      <button class="btn pri" id="savePack">Unduh paket .json</button>
+    </div>
+    <p class="muted" id="packInfo" style="margin-top:12px"></p>
+    <p class="muted">Setelah diunduh: buka repo di GitHub, masuk ke folder <code class="path">packs/</code>, pilih <i>Add file › Upload files</i>, lalu <i>Commit</i>. Build otomatis memuat paket dalam 1-2 menit.</p>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="stripe" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="foot-in">
+    <div class="brand">
+      <span class="wordmark on-dark" aria-hidden="true"><span>S</span><span>C</span><span>R</span><span>I</span><span>B</span><span>O</span></span>
+      <span class="tagline">Words, Well Written</span>
+    </div>
+    <p class="what">Rule-based proofreading for English-language journal manuscripts: mechanics, grammar patterns, consistency, and the author's own house rules.</p>
+    <div class="copy"><b>© <span id="year">2026</span> mrk29</b><span>SCRIBO v1.0</span></div>
+  </div>
+</footer>
+<script src="dist/kelola.js"></script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+{
+  "name": "scribo",
+  "version": "1.0.0",
+  "description": "SCRIBO: Words, Well Written. Rule-based proofreading for journal manuscripts.",
+  "scripts": {
+    "test": "node test/build.js",
+    "build": "node build.mjs"
+  },
+  "type": "module",
+  "dependencies": {
+    "@fontsource/bodoni-moda": "^5.3.0",
+    "@fontsource/inter": "^5.3.0",
+    "@fontsource/literata": "^5.3.0",
+    "@fontsource/space-grotesk": "^5.3.0",
+    "@xmldom/xmldom": "^0.9.12",
+    "dictionary-en": "^4.0.0",
+    "esbuild": "^0.28.2",
+    "jszip": "^3.10.2",
+    "nspell": "^2.1.5"
+  },
+  "private": "true"
+}
